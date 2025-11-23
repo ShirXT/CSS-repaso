@@ -1,0 +1,205 @@
+/*================================================================
+  Se usa * para seleccionar TODOS los elementos de la 
+  pagina web. Es un reseteo de los estilos que vienen por defecto.
+  Como: margin= 0px; y padding= 0px;
+
+  TRABAJAREMOS CON LOS ESTILOS RESETADO.
+  
+==================================================================*/
+*{            
+  margin: 0px;
+  padding: 0px;
+}
+
+body {
+  background-color: #cfe8ff; /* color de fondo */
+  font-family: Arial, sans-serif; /* Se ponen diferentes tipos de letra según el equipo donde se vea */
+}
+
+/* ========================================
+             TODO EL CONTENEDOR
+=========================================== */ 
+#container {
+  /* width: 70%; */
+  width: 1100px; 
+  /* Ancho fijo del contenedor principal (1100px). 
+     Si activaras el width: 70%, el contenedor ocuparía el 70% del ancho de la página.
+     Ambas opciones son válidas, depende del tipo de diseño que quieras. */
+
+  margin: 0px auto; 
+  /* 
+     Esto centra el contenedor horizontalmente.
+     "auto" en los márgenes laterales reparte el espacio sobrante a los lados,
+     empujando el contenedor hacia el centro de la pantalla.
+  */
+
+  border: 1px solid black; 
+  /* Un borde negro para visualizar mejor el contenedor durante la maquetación.
+     Útil cuando estás aprendiendo y quieres ver los límites de cada caja.
+  */
+}
+
+
+/* ===================================
+                CABECERA
+====================================== */ 
+header {
+  background: #e89a97; 
+  /* Color de fondo del header (un tono rosado) */
+
+  height: 100px; 
+  /* Altura fija del header. Esto también nos ayuda a centrar verticalmente el texto */
+
+  width: 100%; 
+  /* Ocupa todo el ancho de la página */
+
+  margin: 0px; 
+  /* Elimina los márgenes por defecto del navegador */
+
+  text-align: center; 
+  /* Centra el texto horizontalmente dentro del header */
+
+  line-height: 100px; 
+  /* Centra verticalmente el texto. Igual al height para que quede en el medio */
+
+  color: whitesmoke; 
+  /* Color del texto dentro del header (blanco grisáceo) */
+
+/* ================== SE USó PARA VISUALIZAR Y PRACTICAS LOS DIFERENTES BORDES ================== */
+  /* 
+  border-bottom: 5px solid green; 
+  border-top:5px solid yellow;
+  border-left:5px dashed black;
+  border-right:5px dashed red; 
+  */
+} 
+
+/* ========================
+            MENÚ
+=========================== */ 
+nav {
+  background: #9789c2; 
+  /* Color de fondo del menú de navegación */
+
+  height: 50px; 
+  /* Altura del nav. Gracias a esto se ve bien el color del fondo */
+
+  border-bottom: 2px solid lime; 
+  /* Borde inferior para resaltar el nav y separarlo visualmente del contenido */
+}
+
+nav ul li {
+  float: left;        
+  /* Hace que cada <li> se coloque uno al lado del otro (en fila).
+     Esta es una técnica clásica de maquetación antes de Flexbox. */
+
+  list-style: none;   
+  /* Quita los puntos o viñetas que vienen por defecto en las listas <ul> */
+
+  margin: 10px;       
+  /* Espaciado entre cada elemento del menú */
+}
+
+/* ==========================================
+   Clase para resolver problemas de "float"
+========================================== */
+.clearfix {
+  clear: both; 
+  /* 
+     Cuando se usan elementos con float, a veces el siguiente elemento 
+     sube hacia arriba y rompe el diseño. 
+
+     clear: both; obliga al siguiente elemento a colocarse debajo 
+     de todos los elementos flotados, solucionando el problema.
+  */
+}
+
+/* ========================================
+                CONTENIDO
+=========================================== */ 
+#content {
+  float: left; 
+  /* Coloca el contenido principal a la izquierda, permitiendo que otro elemento 
+     (por ejemplo, el <aside>) se sitúe a la derecha si también usa float. 
+     Es una técnica clásica para crear columnas. */
+
+  width: calc(80% - 80px); 
+  /* El contenido ocupará el 80% del ancho total de la página.
+     El otro 20% normalmente lo ocupa el aside u otra columna. */
+
+  min-height: 500px; 
+  /* Establece una altura mínima para que el área de contenido 
+     no quede demasiado pequeña aunque haya poco texto. */
+
+  background: #a7cf8c; 
+  /* Color de fondo verde claro para distinguir visualmente el contenedor. */
+
+  padding: 40px;
+  /* 
+    El ancho será el 80% del contenedor padre, 
+    pero le restamos 80px para compensar el padding (40px a cada lado)
+    Así la caja no se pasa del 80% y el diseño no se rompa.
+  */
+}
+
+.article {
+  color: white; /* color texto */
+
+/* MÁRGENES */
+  margin-top: 15px;
+  margin-bottom: 15px;
+
+/* BORDE & SEPARACIÓN INTERNA */
+  border-bottom: 1px solid #eee; /* Borde de abajo */
+  padding-bottom: 10px; /* Separación de abajo */
+}
+
+/* ================================================================================================
+        FIRT.CHILD ES UNA PSEUDOCLASE que selecciona el PRIMER elemento dentro de su contenedor, 
+        siempre que haya varios elementos iguales. 
+=================================================================================================== */
+.article:first-child {
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  color: blueviolet;
+}
+
+.article h2 {
+  font-size: 25px;
+
+}
+
+
+
+aside {
+  float: left; 
+  /* Hace que el aside se coloque a la izquierda y permite que otro contenido fluya a su derecha */
+
+  width: calc(20% - 20px); 
+  /* 
+    El ancho será el 20% del contenedor padre, 
+    pero le restamos 20px para compensar el padding (10px a cada lado)
+    Así la caja no se pasa del 20% y el diseño no se rompa.
+  */
+
+  background: #f2b26b; 
+  /* Color de fondo del aside para diferenciarlo del resto de la página */
+  
+  min-height: 560px; 
+  /* Altura mínima de 500px para que el aside no quede demasiado pequeño aunque tenga poco contenido */
+
+  /* PARA EL ESPACIO INTERIOR DENTRO DEL ASIDE */
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 20px;
+}
+
+
+footer {
+  background: #b3b3b3;
+  color: white;
+  text-align: center;
+  height: 50px;
+  line-height: 50px; /* Para centrar verticalmente. */
+}
+
